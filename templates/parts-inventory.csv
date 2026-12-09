@@ -1,0 +1,4 @@
+part_id,category,description,vendor,vendor_part_no,qty,cost_each_usd,purchased_date,order_ref,status,notes
+MOT-001,motor,Drive motor (model TBD),TBD,,1,,2026-09-15,,in service,example row: delete
+WHL-001,wheel,Drive wheel (model TBD),TBD,,1,,2026-09-15,,spare,example row: delete
+BAT-001,battery,12V robot battery,TBD,,1,,2026-09-15,,in service,example row: delete

@@ -18,7 +18,7 @@ Back to [Home](https://github.com/Koolaupoko-FTC/Learning-Java/wiki/Home) · [Ro
 |---|---|---|
 | Apprentice | Keeps one card up to date on the board; gives a clear stand-up (did / doing / blocked); writes a log entry | Two meetings in a row with an up-to-date card and a log entry |
 | Contributor | Breaks a subsystem into one-meeting tasks; runs stand-up; scribes a meeting; runs a retro | Ran stand-up and one retro; their task breakdown is used on the board |
-| Owner | Plans a phase (milestones + dates); keeps the tech-debt budget visible; owns a portfolio section; onboards a new student | A newcomer finishes the "first 3 meetings" checklist with them; their portfolio section is accepted |
+| Owner | Plans a phase (milestones + dates); keeps the tech-debt budget visible; uses the parts/motor logs to plan replacements; owns a portfolio section; onboards a new student | A newcomer finishes the "first 3 meetings" checklist with them; their portfolio section is accepted |
 
 ## Units and drills
 | Unit | Topic | What it looks like for teens | Drill (artifact) |
@@ -30,6 +30,30 @@ Back to [Home](https://github.com/Koolaupoko-FTC/Learning-Java/wiki/Home) · [Ro
 | 5 | Documentation | A rotating scribe keeps a running log, later distilled into the **15-page Engineering Portfolio** | Scribe one meeting; draft one portfolio paragraph from the log |
 | 6 | Retros | After each competition or milestone: keep / drop / try | Facilitate a 15-minute retro; post results to the log |
 | 7 | Version control as teamwork | Branches + pull requests for code; Versions + Branches in Onshape. Same idea, taught together | Review one pull request or Onshape branch with a kind, specific comment |
+| 8 | Parts, hours and motor health | Every major part has an ID label; the team logs when it was bought, where it's installed, and how many hours it has run. Motors get tested and matched | Label 5 parts, log them, and run the motor health test ([drill 3.7](https://github.com/Koolaupoko-FTC/Learning-Java/tree/main/drills/L3-structure-sensors#37-motor-health-test)) on the drivetrain |
+
+## Parts, hours and motor health
+**Why:** right now nobody can answer "how old is this motor?", "how many hours are on these wheels?" or "why does the robot pull left?". A simple log answers all three, gives the portfolio real engineering data, and turns "it feels slow" into a measured decision.
+
+**What to track** (templates in [`templates/`](templates/)):
+| Log | One row per | Who fills it in | Template |
+|---|---|---|---|
+| Parts inventory | physical part (motor, servo, wheel, gearbox, battery, hub) | whoever unpacks the order | [`parts-inventory.csv`](templates/parts-inventory.csv) |
+| Deployment log | time a part is installed somewhere | whoever installs or removes it | [`deployment-log.csv`](templates/deployment-log.csv) |
+| Usage log | meeting or event where the robot ran | the meeting scribe (unit 5) | [`usage-log.csv`](templates/usage-log.csv) |
+| Motor test log | motor test run | the tester | [`motor-tests.csv`](templates/motor-tests.csv) |
+
+**How it fits together**
+1. **Label every major part** with an ID: `MOT-001` (motor), `SRV-` (servo), `WHL-` (wheel), `GBX-` (gearbox/gear set), `BAT-` (battery), `HUB-` (Control/Expansion Hub). Label maker or paint pen on the housing.
+2. **Bought** → a row in the inventory (date, vendor, cost). This also feeds the portfolio's budget section.
+3. **Installed / removed** → a row in the deployment log with a location code like `DT-FL` (drivetrain front-left), matching the CAD naming (`SUBSYSTEM-PartName`).
+4. **Robot ran** → the scribe logs minutes of run time per meeting/event. Hours per part are *calculated* from the deployment and usage logs, so nobody has to track each part by hand (formula in the templates README).
+5. **Motors tested** → every few weeks and before each competition, run the motor health test ([drill 3.7](https://github.com/Koolaupoko-FTC/Learning-Java/tree/main/drills/L3-structure-sensors#37-motor-health-test)) with the robot on blocks. Each test row records speed at 12 V and current draw.
+
+**Using the motor data**
+- **Trend:** a motor that gets slower or draws more current over time is wearing out. Suggested rule (**TBD**, tune with data): bench a motor whose speed is >10% below its first test, or >10% below the team median for that motor type.
+- **Matching:** pair motors with the closest speeds on the same drivetrain side or mechanism (e.g. two lift motors), so the robot drives straighter and the lift stays level. The test OpMode suggests pairs automatically.
+- **Honest limits:** a no-load test is a health check, not true power output. Owner extension: a load test (same weight, same spool, time the lift) to compare power under load.
 
 ## HR (teen-sized)
 | Topic | Practice |
@@ -88,6 +112,8 @@ Who decided:  (owner / team vote / mentor tie-break)
 More in [Learning Resources](https://github.com/Koolaupoko-FTC/Learning-Java/wiki/Learning-Resources).
 
 ## TBD
+- [ ] Pick where the logs live (one Google Sheet with four tabs is the default suggestion) and buy labels
+- [ ] Label existing parts and run a first motor test to get baseline numbers
 - [ ] Pick the board tool (GitHub Projects in the Koolaupoko-FTC org is the default suggestion)
 - [ ] Skills-matrix template → [Team Roster and Skills Matrix](https://github.com/Koolaupoko-FTC/Learning-Java/wiki/Team-Roster-and-Skills-Matrix)
 - [ ] Short teen-friendly videos on Kanban/Scrum, giving feedback, and running a retro

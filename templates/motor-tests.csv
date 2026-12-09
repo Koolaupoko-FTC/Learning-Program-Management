@@ -1,0 +1,2 @@
+date,motor_id,config_name,motor_type,rpm_at_12v,free_amps,battery_volts,tested_by,notes
+2026-10-01,MOT-001,front_left_motor,TBD,312,0.45,13.10,,example row: delete

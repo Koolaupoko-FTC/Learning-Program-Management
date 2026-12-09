@@ -1,0 +1,3 @@
+part_id,installed_date,removed_date,robot,location,reason_removed,notes
+MOT-001,2026-10-01,,Robot-2027,DT-FL,,example row: delete
+WHL-001,2026-10-01,2026-11-20,Robot-2027,DT-FL,worn tread,example row: delete
