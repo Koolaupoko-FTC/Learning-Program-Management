@@ -55,6 +55,19 @@ Back to [Home](https://github.com/Koolaupoko-FTC/Learning-Java/wiki/Home) · [Ro
 - **Matching:** pair motors with the closest speeds on the same drivetrain side or mechanism (e.g. two lift motors), so the robot drives straighter and the lift stays level. The test OpMode suggests pairs automatically.
 - **Honest limits:** a no-load test is a health check, not true power output. Owner extension: a load test (same weight, same spool, time the lift) to compare power under load.
 
+**Learn more** (mentor-preview before assigning; view counts approximate)
+| Mode | Resource | Level | Why |
+|---|---|---|---|
+| 🎬 | [Intro to Motors: Speed-Torque Curve](https://www.youtube.com/watch?v=lIy8C_yAZ3A), This is Automation (~18K views) | Apprentice | What "free speed", "stall torque" and "free current" mean, the numbers the motor test measures |
+| 📖 | gm0 [Motor Guide](https://gm0.org/en/latest/docs/power-and-electronics/motor-guide/index.html) and [Choosing a Motor](https://gm0.org/en/latest/docs/power-and-electronics/motor-guide/choosing-motor.html) | Apprentice | The FTC motors the team actually uses, and how gear ratio trades speed for torque |
+| 📖 | FTC Docs Tech Tips: [Battery Care, Charging, and Fuses](https://ftc-docs.firstinspires.org/en/latest/tech_tips/tech-tips/tech-tip-battery-care/tech-tip-battery-care.html) and [What Makes Battery Voltage Sag?](https://ftc-docs.firstinspires.org/en/latest/tech_tips/tech-tips/tech-tip-battery-voltage-sag/tech-tip-battery-voltage-sag.html) | Apprentice | Why batteries get `BAT-` labels too, and why the test corrects speed to 12 V |
+| 🎮 | Spectrum 3847 [Motors and Power](https://spectrum3847.org/training/motors/), interactive course (~30 min, FRC examples) | Contributor | Torque, current, power and efficiency curves; what the battery can actually deliver |
+| 📖 | FIRST Compendium [Motors](https://frcdoneright.github.io/FIRSTCompendium/motion/motors): table of free speed, free current and stall data from VEX dyno tests | Contributor | Shows that published specs come from *measured* tests, the same idea as our log, done with a dyno |
+| 📖 | CTR Electronics [Motor Testing Lab: Testing Methodology](https://motors.ctr-electronics.com/dyno/) | Owner | How professionals test motors (torque sensor, regulated 12 V, braking load); a model for designing our own load test |
+| 🎬 | [The DC motor speed-torque plane](https://www.youtube.com/watch?v=KmnztbTCvxM), Kevin Lynch, Northwestern Robotics | Owner | The motor equation behind the curve (algebra level) |
+| 🔧 | Google Sheets help: [SUMIFS](https://support.google.com/docs/answer/3238496) | Contributor | The formula that turns the usage log into hours per part |
+| 🔧 | [FIMS](https://fra-fims.vercel.app/), inventory app for robotics teams (labels, scanning, vendors) | Owner | An option if the spreadsheet outgrows itself. **Not evaluated**: check cost and data ownership first |
+
 ## HR (teen-sized)
 | Topic | Practice |
 |---|---|
